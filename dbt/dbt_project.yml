@@ -1,0 +1,20 @@
+name: 'ofs_lakehouse'
+version: '1.0.0'
+config-version: 2
+profile: 'ofs'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Where generate_sample_data.py wrote the raw CSVs (relative to the dbt/ dir).
+  raw_path: '../data/raw'
+  wage_per_hr: 78.0
+
+models:
+  ofs_lakehouse:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

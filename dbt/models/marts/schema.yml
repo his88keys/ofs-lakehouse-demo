@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: gold_exceptions
+    description: One row per reconciliation problem found, with dollars at stake.
+    columns:
+      - name: category
+        description: Type of exception.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['unbilled_signed_ticket', 'amount_mismatch', 'missing_afe_or_unsigned', 'labor_hours_gap']
+      - name: dollars
+        description: Dollars at risk / in error for this row.
+        tests: [not_null]
+  - name: gold_recon_summary
+    description: Single-row reconciliation summary (counts + dollars per category, DSO).
+    columns:
+      - name: total_exposure
+        tests: [not_null]

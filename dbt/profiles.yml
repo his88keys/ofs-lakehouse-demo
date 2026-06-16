@@ -1,0 +1,8 @@
+# Local profile — DuckDB, no server needed. Run with:  dbt build --profiles-dir .
+ofs:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ofs.duckdb
+      threads: 4
