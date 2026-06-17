@@ -6,3 +6,14 @@ ofs:
       type: duckdb
       path: ofs.duckdb
       threads: 4
+    # Snowflake target (fill creds, then: dbt build --target snowflake --profiles-dir .)
+    # snowflake:
+    #   type: snowflake
+    #   account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+    #   user: "{{ env_var('SNOWFLAKE_USER') }}"
+    #   password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+    #   role: SYSADMIN
+    #   warehouse: OFS_WH
+    #   database: OFS_LAKEHOUSE
+    #   schema: GOLD
+    #   threads: 4

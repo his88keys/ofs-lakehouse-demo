@@ -47,6 +47,7 @@ It answers the questions an OFS owner can't answer today:
 - **Data-quality / reconciliation** engineering — the actual business value
 - Clean, documented, reproducible pipeline with synthetic-but-realistic data
 - **dbt** — the same gold reconciliation rebuilt as dbt models on DuckDB (`dbt/`), with tests + lineage
+- **Snowflake** — same logic again in Snowflake SQL (`snowflake/`); one business problem on three engines
 
 ## Tech stack
 
@@ -111,5 +112,6 @@ databricks_ofs_lakehouse/
 ├── notebooks/
 │   └── databricks_run.py         # Databricks notebook version (same logic)
 ├── dbt/                          # dbt-duckdb project — gold reconciliation as dbt models
+├── snowflake/                    # Snowflake SQL variant — same logic on Snowflake
 └── RUN_ON_DATABRICKS.md
 ```
